@@ -5,7 +5,8 @@ This guide prepares the current React + TypeScript + Vite application for a **fr
 ## Current readiness snapshot
 
 - Local branch: `cloudflare-preview` (merged preview branch with `origin/main` history).
-- `origin`: `https://github.com/sivakumarvammi/keshav-real-estate-platform.git`.
+- Target GitHub repository: `https://github.com/v8207665-stack/keshav-real-estate-platform`.
+- Existing local `origin` must be reviewed and changed to the target repository only after Git history reconciliation approval.
 - Do not push over `main` directly or force-push.
 - Build output: `dist/` (client bundle + SSR-prerendered HTML + `sitemap.xml` + `robots.txt` + `404.html` + `admin-app.html` + `logo.png`).
 - Current checks: `npm run lint`, `npm run typecheck`, `npm run build` (21 prerendered files), and `npm run test` (**44 tests** across `tests/App.test.tsx` and `tests/seo.test.tsx`).
@@ -15,7 +16,7 @@ This guide prepares the current React + TypeScript + Vite application for a **fr
 
 ## Cloudflare Pages settings
 
-After reviewing and reconciling the branch history (see [Safe Git workflow](#safe-git-workflow)), sign in to Cloudflare, open **Workers & Pages → Create application → Pages → Connect to Git**, authorize the GitHub account that owns the repository, and select `sivakumarvammi/keshav-real-estate-platform`. Configure the Pages project with:
+After the Git workflow is reviewed and approved (see [Safe Git workflow](#safe-git-workflow)), sign in to Cloudflare, open **Workers & Pages → Create application → Pages → Connect to Git**, authorize the GitHub account that owns the repository, and select `v8207665-stack/keshav-real-estate-platform`. Configure the Pages project with:
 
 | Setting | Value |
 | --- | --- |
@@ -36,8 +37,8 @@ Cloudflare Pages has a free plan suitable for static previews, subject to Cloudf
 
 - **Prerendered public pages (flat `.html`):** `index.html`, `projects.html`, `projects/bharath-future-city.html`, `properties.html` (`noindex, follow`), `about.html`, `gallery.html`, `contact.html`, `privacy-policy.html`, and `terms.html`.
 - **Real HTTP 404 fallback:** `dist/404.html` (`noindex, nofollow`) prevents unknown public URLs from returning soft-404 HTTP 200 responses.
-- **Scoped admin rewrite (no catch-all `/*` rule):** `public/_redirects` maps only `/admin/*  /admin-app.html  200` (pointing outside `/admin/*` to avoid self-matching redirect loops). Static admin routes (`admin/login.html`, `admin/dashboard.html`, etc.) are also emitted as empty `noindex, nofollow` shells with no `og:image` or `twitter:image`.
-- **Headers & `robots.txt`:** `public/_headers` sends `X-Robots-Tag: noindex, nofollow` and `Cache-Control: no-store` for both `/admin/*` and `/admin-app.html`, immutable caching for `/assets/*`, and baseline security headers. `public/robots.txt` omits `Disallow: /admin/` so search crawlers can actually read the `noindex` and `X-Robots-Tag` directives rather than showing *"Indexed, though blocked by robots.txt"*. **Important:** `noindex` is not security or access control — real server-side authentication is still pending.
+- **Scoped admin rewrite (no catch-all `/*` rule):** `public/_redirects` maps only `/admin/*  /admin-app  200` (pointing outside `/admin/*` to avoid self-matching redirect loops). Cloudflare Pages receives the request internally and does not change the browser URL. Static admin routes (`admin/login.html`, `admin/dashboard.html`, etc.) are also emitted as empty `noindex, nofollow` shells with no `og:image` or `twitter:image`.
+- **Headers & `robots.txt`:** `public/_headers` sends `X-Robots-Tag: noindex, nofollow` and `Cache-Control: no-store` for `/admin/*`, `/admin-app`, and `/admin-app.html`, immutable caching for `/assets/*`, and baseline security headers. `public/robots.txt` omits `Disallow: /admin/` so search crawlers can actually read the `noindex` and `X-Robots-Tag` directives rather than showing *"Indexed, though blocked by robots.txt"*. **Important:** `noindex` is not security or access control — real server-side authentication is still pending.
 - **Trailing-slash check:** Because public routes are flat `.html` files alongside `dist/404.html`, test both `/projects` and `/projects/` on Cloudflare Pages after an approved deploy. Add explicit 301 normalization rules if trailing-slash requests return 404.
 
 `/admin` is not a protected production feature; see the limitations below.
@@ -146,7 +147,7 @@ The push above is only a command for you to run after review; it has not been ru
 ## Rollback and common failures
 
 - **Bad Pages deployment:** use the Pages deployment history to roll back to the last known-good deployment. For a code fix, make a reviewed corrective commit/PR; do not force-push.
-- **Nested route returns 404:** confirm `dist/projects.html` and `dist/projects/bharath-future-city.html` exist in the build output, and verify whether trailing-slash variants (`/projects/`) need explicit 301 rules on Cloudflare Pages. For dynamic admin routes (e.g., `/admin/projects/:id/edit`), confirm `dist/admin-app.html` and `public/_redirects` (`/admin/*  /admin-app.html  200`) are deployed.
+- **Nested route returns 404:** confirm `dist/projects.html` and `dist/projects/bharath-future-city.html` exist in the build output, and verify whether trailing-slash variants (`/projects/`) need explicit 301 rules on Cloudflare Pages. For dynamic admin routes (e.g., `/admin/projects/:id/edit`), confirm `dist/admin-app.html` and `public/_redirects` (`/admin/*  /admin-app  200`) are deployed.
 - **Build cannot find scripts/dependencies:** verify the root directory, committed `package.json` and `package-lock.json`, run `npm ci` locally, then rerun the checks and build.
 - **Unsupported Node/runtime errors:** confirm Pages uses Node 24 through `NODE_VERSION=24` and trigger a fresh build after changing the setting.
 - **Contact link is wrong:** check the public build variables `VITE_BUSINESS_PHONE` and `VITE_WHATSAPP_NUMBER`; Vite values are baked in at build time, so update them and rebuild.

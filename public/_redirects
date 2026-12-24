@@ -1,4 +1,5 @@
-# Scoped rewrite for dynamic admin routes (e.g. /admin/projects/:id/edit).
-# Target lives outside /admin/* to avoid self-matching redirect loops.
+# Scoped internal rewrite for dynamic admin routes (e.g. /admin/projects/:id/edit).
+# Target omits .html so Cloudflare Pages Pretty URLs does not issue a 308 redirect,
+# and lives outside /admin/* to avoid self-matching redirect loops.
 # Note: this does NOT secure admin routes; server-side authentication is still required.
-/admin/*  /admin-app.html  200
+/admin/*  /admin-app  200

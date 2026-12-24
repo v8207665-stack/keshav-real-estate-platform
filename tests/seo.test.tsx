@@ -313,11 +313,14 @@ describe.skipIf(!hasDist)('Production dist prerender output', () => {
 
     const headers = fs.readFileSync(path.join(distDir, '_headers'), 'utf8')
     expect(headers).toContain('/admin/*')
+    expect(headers).toContain('/admin-app\n')
     expect(headers).toContain('/admin-app.html')
     expect(headers).toContain('X-Robots-Tag: noindex, nofollow')
+    expect(headers).toContain('Cache-Control: no-store')
 
     const redirects = fs.readFileSync(path.join(distDir, '_redirects'), 'utf8')
-    expect(redirects).toContain('/admin/*  /admin-app.html  200')
+    expect(redirects).toContain('/admin/*  /admin-app  200')
+    expect(redirects).not.toContain('/admin/*  /admin-app.html')
     expect(redirects).not.toContain('/admin/*  /admin/index.html')
   })
 })
