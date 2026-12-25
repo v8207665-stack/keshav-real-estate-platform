@@ -3,3 +3,7 @@
 # and lives outside /admin/* to avoid self-matching redirect loops.
 # Note: this does NOT secure admin routes; server-side authentication is still required.
 /admin/*  /admin-app  200
+
+# Google HTML-file verification is served internally without changing the exact .html URL.
+# Pages normally redirects .html assets to extension-less URLs.
+/google44f8569168b0caef.html  /google-verification-44f8569168b0caef.txt  200
