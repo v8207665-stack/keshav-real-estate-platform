@@ -30,12 +30,12 @@ function renderAt(routePath: string) {
 describe('SEO configuration and metadata', () => {
   const publicPaths = getPrerenderPublicPaths()
 
-  it('uses https://keshavprojects.pages.dev as canonical origin with normalized slashes', () => {
-    expect(SITE_ORIGIN).toBe('https://keshavprojects.pages.dev')
-    expect(canonicalUrl('/')).toBe('https://keshavprojects.pages.dev/')
-    expect(canonicalUrl('/projects/')).toBe('https://keshavprojects.pages.dev/projects')
+  it('uses https://keshavprojects-realestate.pages.dev as canonical origin with normalized slashes', () => {
+    expect(SITE_ORIGIN).toBe('https://keshavprojects-realestate.pages.dev')
+    expect(canonicalUrl('/')).toBe('https://keshavprojects-realestate.pages.dev/')
+    expect(canonicalUrl('/projects/')).toBe('https://keshavprojects-realestate.pages.dev/projects')
     expect(canonicalUrl('/projects/bharath-future-city?ref=test')).toBe(
-      'https://keshavprojects.pages.dev/projects/bharath-future-city',
+      'https://keshavprojects-realestate.pages.dev/projects/bharath-future-city',
     )
   })
 
@@ -85,19 +85,19 @@ describe('SEO configuration and metadata', () => {
 
     expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>')
     expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    expect(locs).toContain('https://keshavprojects.pages.dev/')
-    expect(locs).toContain('https://keshavprojects.pages.dev/projects')
-    expect(locs).toContain('https://keshavprojects.pages.dev/projects/bharath-future-city')
-    expect(locs).toContain('https://keshavprojects.pages.dev/about')
-    expect(locs).toContain('https://keshavprojects.pages.dev/gallery')
-    expect(locs).toContain('https://keshavprojects.pages.dev/contact')
+    expect(locs).toContain('https://keshavprojects-realestate.pages.dev/')
+    expect(locs).toContain('https://keshavprojects-realestate.pages.dev/projects')
+    expect(locs).toContain('https://keshavprojects-realestate.pages.dev/projects/bharath-future-city')
+    expect(locs).toContain('https://keshavprojects-realestate.pages.dev/about')
+    expect(locs).toContain('https://keshavprojects-realestate.pages.dev/gallery')
+    expect(locs).toContain('https://keshavprojects-realestate.pages.dev/contact')
 
     if (!HAS_PUBLISHED_PROPERTIES) {
-      expect(locs).not.toContain('https://keshavprojects.pages.dev/properties')
+      expect(locs).not.toContain('https://keshavprojects-realestate.pages.dev/properties')
     }
 
     for (const loc of locs) {
-      expect(loc.startsWith('https://keshavprojects.pages.dev/')).toBe(true)
+      expect(loc.startsWith('https://keshavprojects-realestate.pages.dev/')).toBe(true)
       expect(loc).not.toContain('/admin')
       expect(loc).not.toContain('demo-')
     }
@@ -112,7 +112,7 @@ describe('SEO configuration and metadata', () => {
     expect(robots).toContain('User-agent: *')
     expect(robots).toContain('Allow: /')
     expect(robots).not.toContain('Disallow: /admin/')
-    expect(robots).toContain('Sitemap: https://keshavprojects.pages.dev/sitemap.xml')
+    expect(robots).toContain('Sitemap: https://keshavprojects-realestate.pages.dev/sitemap.xml')
   })
 
   it('emits truthful JSON-LD referencing the 512x512 PNG logo with no fake data', () => {
@@ -122,7 +122,7 @@ describe('SEO configuration and metadata', () => {
     const orgSchema = homeSchemas.find(schema => schema['@type'] === 'Organization') as { logo?: { '@type': string; url: string; width: number; height: number } } | undefined
     expect(orgSchema?.logo).toEqual({
       '@type': 'ImageObject',
-      url: 'https://keshavprojects.pages.dev/logo.png',
+      url: 'https://keshavprojects-realestate.pages.dev/logo.png',
       width: 512,
       height: 512,
     })
@@ -148,12 +148,12 @@ describe('Rendered SEO head, route transitions, images, gallery and internal lin
     expect(document.title).toBe('Bharath Future City | Keshav Projects')
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://keshavprojects.pages.dev/projects/bharath-future-city',
+      'https://keshavprojects-realestate.pages.dev/projects/bharath-future-city',
     )
     expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'index, follow')
     expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute(
       'content',
-      'https://keshavprojects.pages.dev/projects/bharath-future-city',
+      'https://keshavprojects-realestate.pages.dev/projects/bharath-future-city',
     )
     expect(document.querySelector('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image')
 
@@ -304,14 +304,14 @@ describe.skipIf(!hasDist)('Production dist prerender output', () => {
     expect(logoBuffer.readUInt32BE(20)).toBe(512)
 
     const sitemapXml = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8')
-    expect(sitemapXml).toContain('https://keshavprojects.pages.dev/projects/bharath-future-city')
+    expect(sitemapXml).toContain('https://keshavprojects-realestate.pages.dev/projects/bharath-future-city')
     expect(sitemapXml).not.toContain('/admin')
 
     const robotsTxt = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8')
-    expect(robotsTxt).toContain('Sitemap: https://keshavprojects.pages.dev/sitemap.xml')
+    expect(robotsTxt).toContain('Sitemap: https://keshavprojects-realestate.pages.dev/sitemap.xml')
     expect(robotsTxt).not.toContain('Disallow: /admin/')
 
-    const headers = fs.readFileSync(path.join(distDir, '_headers'), 'utf8')
+    const headers = fs.readFileSync(path.join(distDir, '_headers'), 'utf8').replace(/\r\n/g, '\n')
     expect(headers).toContain('/admin/*')
     expect(headers).toContain('/admin-app\n')
     expect(headers).toContain('/admin-app.html')

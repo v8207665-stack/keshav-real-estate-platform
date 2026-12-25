@@ -1,6 +1,6 @@
 # Keshav Projects — SEO Audit, Content Strategy & 90-Day Plan
 
-**Website:** `https://keshavprojects.pages.dev/`  
+**Website:** `https://keshavprojects-realestate.pages.dev/`
 **Business:** Keshav Projects (Hyderabad, Telangana, India)  
 **Published project:** Bharath Future City — Kadthal – Maisigandi, Hyderabad  
 **Contact:** `9912999060` · `https://wa.me/919912999060`
@@ -75,7 +75,7 @@ Do **not** publish any of the items below until verified with documentary eviden
 ## 3. Structured Data Eligibility Notes
 
 Implemented (valid JSON-LD matching visible on-page content, zero fabricated properties):
-- **`Organization`** (Home, About, Contact): `name`, `url`, `logo` (`ImageObject` pointing to `512×512` `https://keshavprojects.pages.dev/logo.png`), `telephone`, `areaServed` (Hyderabad, Telangana, India), `contactPoint`.
+- **`Organization`** (Home, About, Contact): `name`, `url`, `logo` (`ImageObject` pointing to `512×512` `https://keshavprojects-realestate.pages.dev/logo.png`), `telephone`, `areaServed` (Hyderabad, Telangana, India), `contactPoint`.
 - **`WebSite`** (Home): `name`, `url`, `inLanguage: "en-IN"`, `publisher`.
 - **`BreadcrumbList`** (all inner public routes): matches visible `<nav aria-label="Breadcrumb">`.
 - **`RealEstateListing`** (`/projects/bharath-future-city`): `name`, `description`, `url`, `image`, `contentLocation`, `provider`. **Note:** Schema.org defines `RealEstateListing`, though Google Search does not currently display a dedicated visual rich result for this type.
@@ -123,8 +123,8 @@ Only publish a page when it adds **distinct, verified value** for real buyers. D
 
 ### Days 1–30: Technical Foundation & Search Console
 - [ ] Review and merge the SEO changes on a reviewed branch (do not force-push).
-- [ ] After approved deployment to `https://keshavprojects.pages.dev/`, verify every prerendered route, `sitemap.xml`, `robots.txt`, `404.html`, and `X-Robots-Tag` on `/admin/*`.
-- [ ] Set up Google Search Console property (`https://keshavprojects.pages.dev/`), submit `sitemap.xml`, and inspect/request indexing for `/`, `/projects`, `/projects/bharath-future-city`, `/about`, `/gallery`, `/contact`.
+- [ ] After approved deployment to `https://keshavprojects-realestate.pages.dev/`, verify every prerendered route, `sitemap.xml`, `robots.txt`, `404.html`, and `X-Robots-Tag` on `/admin/*`.
+- [ ] Set up Google Search Console property (`https://keshavprojects-realestate.pages.dev/`), submit `sitemap.xml`, and inspect/request indexing for `/`, `/projects`, `/projects/bharath-future-city`, `/about`, `/gallery`, `/contact`.
 - [ ] Run Google Rich Results Test + Schema.org Validator on live `/` and `/projects/bharath-future-city`.
 - [ ] Run Lighthouse / PageSpeed Insights on mobile and desktop for `/` and `/projects/bharath-future-city`; record baseline LCP, CLS, TBT/INP.
 - [ ] Set up Google Business Profile (if eligible) using `GOOGLE_BUSINESS_PROFILE_GUIDE.md`.

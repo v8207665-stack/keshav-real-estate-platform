@@ -2,7 +2,7 @@ import { businessConfig } from './business'
 import { publishedProjects } from '../data/publishedProjects'
 import type { Project } from '../types'
 
-export const SITE_ORIGIN = 'https://keshavprojects.pages.dev'
+export const SITE_ORIGIN = 'https://keshavprojects-realestate.pages.dev'
 export const SITE_NAME = businessConfig.name
 export const DEFAULT_LOCALE = 'en_IN'
 

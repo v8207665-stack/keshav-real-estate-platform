@@ -1,6 +1,6 @@
 # Google Search Console Setup Guide — Keshav Projects
 
-**Target property URL:** `https://keshavprojects.pages.dev/`  
+**Target property URL:** `https://keshavprojects-realestate.pages.dev/`
 **Console URL:** https://search.google.com/search-console/
 
 > No pages are claimed as indexed until confirmed directly inside Google Search Console.
@@ -14,7 +14,7 @@
 3. Choose **URL prefix** (not Domain, since DNS changes are not used for `pages.dev`).
 4. Enter the exact URL:
    ```text
-   https://keshavprojects.pages.dev/
+   https://keshavprojects-realestate.pages.dev/
    ```
 5. Click **Continue**.
 
@@ -28,7 +28,7 @@ Choose **one** supported method:
   1. Download the `googleXXXXXXXXXXXXXXXX.html` file provided by Google.
   2. Place it inside `public/` in this repository (so Vite copies it to `dist/` at the site root).
   3. Run `npm run build` and deploy through your normal approved process.
-  4. Verify `https://keshavprojects.pages.dev/googleXXXXXXXXXXXXXXXX.html` loads with HTTP 200.
+  4. Verify `https://keshavprojects-realestate.pages.dev/googleXXXXXXXXXXXXXXXX.html` loads with HTTP 200.
   5. Click **Verify** in Search Console.
 - **Option B — HTML `<meta>` tag:**
   1. Copy the `<meta name="google-site-verification" content="...">` tag Google provides.
@@ -51,10 +51,10 @@ Keep the verification file or meta tag permanently in place so ownership remains
 4. Confirm status updates to **Success** and verify discovered URLs match only published public pages (no `/admin/*`, no demo pages).
 
 Expected sitemap URL:
-- `https://keshavprojects.pages.dev/sitemap.xml`
+- `https://keshavprojects-realestate.pages.dev/sitemap.xml`
 
 Expected `robots.txt` URL:
-- `https://keshavprojects.pages.dev/robots.txt`
+- `https://keshavprojects-realestate.pages.dev/robots.txt`
 
 ---
 
@@ -62,12 +62,12 @@ Expected `robots.txt` URL:
 
 Use **URL Inspection** at the top of Search Console for each key URL:
 
-1. `https://keshavprojects.pages.dev/`
-2. `https://keshavprojects.pages.dev/projects/bharath-future-city`
-3. `https://keshavprojects.pages.dev/projects`
-4. `https://keshavprojects.pages.dev/about`
-5. `https://keshavprojects.pages.dev/gallery`
-6. `https://keshavprojects.pages.dev/contact`
+1. `https://keshavprojects-realestate.pages.dev/`
+2. `https://keshavprojects-realestate.pages.dev/projects/bharath-future-city`
+3. `https://keshavprojects-realestate.pages.dev/projects`
+4. `https://keshavprojects-realestate.pages.dev/about`
+5. `https://keshavprojects-realestate.pages.dev/gallery`
+6. `https://keshavprojects-realestate.pages.dev/contact`
 
 For each URL:
 - Click **Test Live URL** to verify Googlebot receives rendered HTML content, correct `<title>`, canonical URL, and structured data.

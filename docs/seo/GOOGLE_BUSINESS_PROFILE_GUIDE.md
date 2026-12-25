@@ -18,7 +18,7 @@ Use the exact real-world business name consistently everywhere (website, GBP, br
 
 - **Business name:** `Keshav Projects`
 - **Phone:** `+91 99129 99060` (`9912999060`)
-- **Website:** `https://keshavprojects.pages.dev/`
+- **Website:** `https://keshavprojects-realestate.pages.dev/`
 
 > Do **not** stuff keywords into the GBP business name (e.g., avoid `"Keshav Projects - Best Future City Open Plots Kadthal"`). Keyword stuffing in the name violates Google guidelines and can trigger suspension.
 
