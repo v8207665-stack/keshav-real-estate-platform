@@ -1,5 +1,3 @@
-# keshav-real-estate-platform
-
 # Keshav Projects – Real Estate Portfolio & Marketing Studio
 
 React 19, TypeScript, Vite, Tailwind CSS, Supabase and Cloudflare Pages application for a Hyderabad real estate business.
